@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Noto Serif", serif;
+  --font-body: "Manrope", sans-serif;
+  --font-label: "Manrope", sans-serif;
+
+  --color-primary: #894638;
+  --color-primary-container: #a65e4e;
+  --color-on-primary: #ffffff;
+  
+  --color-surface: #faf9f6;
+  --color-surface-container-low: #f4f3f1;
+  --color-surface-container: #efeeeb;
+  --color-surface-container-high: #e9e8e5;
+  --color-surface-container-highest: #e3e2e0;
+  --color-surface-container-lowest: #ffffff;
+  
+  --color-on-surface: #1a1c1a;
+  --color-on-surface-variant: #534340;
+  
+  --color-outline-variant: #d9c1bd;
+  
+  --color-secondary-container: #d6e7a1;
+  --color-on-secondary-container: #5a682f;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-body selection:bg-primary/20;
+  }
+}
+
+.glass-nav {
+  @apply bg-surface/80 backdrop-blur-md;
+}
+
+.editorial-overlap {
+  position: relative;
+}
+
+.editorial-overlap::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 80px;
+  height: 80px;
+  background-color: var(--color-primary-container);
+  z-index: -1;
+  border-radius: 4px;
+  opacity: 0.2;
+}
